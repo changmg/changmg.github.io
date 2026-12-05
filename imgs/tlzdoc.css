@@ -13,6 +13,12 @@
   --border: #e5e7eb;
   --highlight: #b8860b;       /* replaces inline color="goldenrod" */
   --danger: #dc2626;          /* replaces inline color="#ff0000" */
+  --hiring: #c8361b;          /* PhD-vacancy callout; white text on it is 5.2:1 */
+  --hiring-hover: #a8290f;
+  --hiring-text: #b02c14;
+  --hiring-tint: #fff6f3;
+  --hiring-border: #e07258;
+  --hiring-glow: rgba(200, 54, 27, .18);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.06);
   --radius: 10px;
   --maxw: 980px;
@@ -30,6 +36,10 @@
   --border: #2d343d;
   --highlight: #f0c674;
   --danger: #f87171;
+  --hiring-text: #ffa58f;
+  --hiring-tint: #2b1a17;
+  --hiring-border: #d2553b;
+  --hiring-glow: rgba(210, 85, 59, .25);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
@@ -227,6 +237,94 @@ img { max-width: 100%; height: auto; }
   border-color: var(--accent);
   transform: translateY(-1px);
   text-decoration: none;
+}
+
+/* ───────── Hiring callout (home hero; the whole card is one link) ───────── */
+
+.hiring {
+  display: block;
+  max-width: 36rem;
+  margin: 1.1rem auto 0;
+  padding: 1rem 1.25rem 1.15rem;
+  background: var(--hiring-tint);
+  border: 2px solid var(--hiring-border);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 22px var(--hiring-glow);
+  color: var(--text);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.hiring:hover {
+  color: var(--text);
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px var(--hiring-glow);
+}
+.hiring:focus-visible {
+  outline: 3px solid var(--hiring);
+  outline-offset: 3px;
+}
+.hiring-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .15rem .75rem;
+  border-radius: 999px;
+  background: var(--hiring);
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 700;
+}
+.hiring-dot {
+  position: relative;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: #fff;
+}
+.hiring-dot::after {          /* ripple that draws the eye; off under reduced motion */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff;
+  animation: hiring-ping 1.8s cubic-bezier(0, 0, .2, 1) infinite;
+}
+@keyframes hiring-ping {
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+.hiring-title {
+  display: block;
+  margin: .55rem 0 .2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.hiring-meta {
+  display: block;
+  color: var(--muted);
+  font-size: .95rem;
+}
+.hiring-deadline { white-space: nowrap; }   /* wraps as one unit on phones */
+.hiring-meta strong { color: var(--hiring-text); }
+.hiring-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .8rem;
+  padding: .5rem 1.15rem;
+  border-radius: 999px;
+  background: var(--hiring);
+  color: #fff;
+  font-size: .95rem;
+  font-weight: 600;
+  transition: background .15s ease;
+}
+.hiring:hover .hiring-cta { background: var(--hiring-hover); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hiring-dot::after { animation: none; }
+  .hiring, .hiring-cta { transition: none; }
+  .hiring:hover { transform: none; }
 }
 
 /* ───────── Publication tables ───────── */
